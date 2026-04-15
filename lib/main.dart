@@ -23,13 +23,13 @@ class TicketModel {
   final String tglLahir;
   final String tipe;
   final int jumlah;
-  final String bookingCode;   // dari uuid.v4() — id acak buat kode booking
-  final String transactionId; // dari uuid.v1() — id berbasis waktu buat no. transaksi
-  final String eventId;       // dari uuid.v5() — id buat event
-  final String queueNumber;   // dari uuid.v6() — id sortable buat no. antrian
-  final String logId;         // dari uuid.v7() — id unix ms buat server log
-  final String promoCode;     // dari uuid.v8() — id custom buat kode promo
-  final String rawV4;         // uuid v4 asli, disimpan buat keperluan scan
+  final String bookingCode;   //uuid.v4() — id acak buat kode booking
+  final String transactionId; //uuid.v1() — id berbasis waktu buat no. transaksi
+  final String eventId;       //uuid.v5() — id buat event
+  final String queueNumber;   //uuid.v6() — id sortable buat no. antrian
+  final String logId;         //uuid.v7() — id unix ms buat server log
+  final String promoCode;     //uuid.v8() — id custom buat kode promo
+  final String rawV4;         //uuid v4 asli, buat scan
   bool isUsed;
 
   TicketModel({
@@ -49,7 +49,7 @@ class TicketModel {
   });
 }
 
-// halaman 1: form + riwayat tiket
+//halaman 1: form + riwayat tiket
 class HomePage extends StatefulWidget {
   const HomePage({super.key});
   @override
@@ -73,22 +73,22 @@ class _HomePageState extends State<HomePage> {
       return;
     }
 
-    // api 1 — v4: id acak murni, aku pakai buat kode booking
+    //api 1 — v4: id acak murni, buat kode booking
     final v4 = _uuid.v4();
 
-    // api 2 — v1: id berbasis waktu, aku pakai buat no. transaksi
+    //api 2 — v1: id berbasis waktu, buat no. transaksi
     final v1 = _uuid.v1();
 
-    // api 3 — v5: deterministik (input sama = output sama), buat event id
+    //api 3 — v5: deterministik (input sama = output sama), buat event id
     final v5 = _uuid.v5(Uuid.NAMESPACE_URL, 'ticketin.app/$_tipe');
 
-    // api 4 — v6: kayak v1 tapi lebih sortable, buat no. antrian
+    //api 4 — v6: kayak v1 tapi lebih sortable, buat no. antrian
     final v6 = _uuid.v6();
 
-    // api 5 — v7: berbasis unix timestamp ms, buat server log id
+    //api 5 — v7: berbasis unix timestamp ms, buat server log id
     final v7 = _uuid.v7();
 
-    // api 6 — v8: custom/experimental, aku pakai buat kode promo
+    //api 6 — v8: custom/experimental, aku pakai buat kode promo
     final v8 = _uuid.v8();
 
     final tiket = TicketModel(
@@ -127,7 +127,7 @@ class _HomePageState extends State<HomePage> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            // form buat beli tiket
+            //form buat beli tiket
             Card(
               child: Padding(
                 padding: const EdgeInsets.all(16),
@@ -171,41 +171,39 @@ class _HomePageState extends State<HomePage> {
                       onChanged: (val) => setState(() => _tipe = val!),
                     ),
                     const SizedBox(height: 12),
-                    // stepper jumlah tiket
-                    // ganti bagian InputDecorator stepper dengan ini:
-InputDecorator(
-  decoration: const InputDecoration(
-    labelText: 'Jumlah Tiket',
-    border: OutlineInputBorder(),
-    contentPadding: EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-  ),
-  child: Row(
-    children: [
-      IconButton(
-        onPressed: _jumlah > 1 ? () => setState(() => _jumlah--) : null,
-        icon: const Icon(Icons.remove_circle_outline),
-        color: Colors.indigo,
-        padding: EdgeInsets.zero,
-        constraints: const BoxConstraints(),
-      ),
-      const SizedBox(width: 12),
-      Text(
-        '$_jumlah',
-        style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
-      ),
-      const SizedBox(width: 12),
-      IconButton(
-        onPressed: _jumlah < 10 ? () => setState(() => _jumlah++) : null,
-        icon: const Icon(Icons.add_circle_outline),
-        color: Colors.indigo,
-        padding: EdgeInsets.zero,
-        constraints: const BoxConstraints(),
-      ),
-      const SizedBox(width: 8),
-      const Text('tiket', style: TextStyle(fontSize: 14, color: Colors.grey)),
-    ],
-  ),
-),
+                    InputDecorator(
+                      decoration: const InputDecoration(
+                        labelText: 'Jumlah Tiket',
+                        border: OutlineInputBorder(),
+                        contentPadding: EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                      ),
+                      child: Row(
+                        children: [
+                          IconButton(
+                            onPressed: _jumlah > 1 ? () => setState(() => _jumlah--) : null,
+                            icon: const Icon(Icons.remove_circle_outline),
+                            color: Colors.indigo,
+                            padding: EdgeInsets.zero,
+                            constraints: const BoxConstraints(),
+                          ),
+                          const SizedBox(width: 12),
+                          Text(
+                            '$_jumlah',
+                            style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
+                          ),
+                          const SizedBox(width: 12),
+                          IconButton(
+                            onPressed: _jumlah < 10 ? () => setState(() => _jumlah++) : null,
+                            icon: const Icon(Icons.add_circle_outline),
+                            color: Colors.indigo,
+                            padding: EdgeInsets.zero,
+                            constraints: const BoxConstraints(),
+                          ),
+                          const SizedBox(width: 8),
+                          const Text('tiket', style: TextStyle(fontSize: 14, color: Colors.grey)),
+                        ],
+                      ),
+                    ),
                     const SizedBox(height: 16),
                     ElevatedButton.icon(
                       onPressed: _generate,
@@ -223,7 +221,7 @@ InputDecorator(
             ),
             const SizedBox(height: 16),
 
-            // riwayat tiket yang udah dibeli
+            //riwayat tiket
             if (_tickets.isNotEmpty) ...[
               Text('Tiket Saya (${_tickets.length})',
                   style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
@@ -253,7 +251,7 @@ InputDecorator(
   }
 }
 
-// halaman 2: detail tiket + scan validasi
+//halaman 2: detail tiket + scan validasi
 class DetailPage extends StatefulWidget {
   final TicketModel ticket;
   const DetailPage({super.key, required this.ticket});
@@ -267,25 +265,25 @@ class _DetailPageState extends State<DetailPage> {
   @override
   void initState() {
     super.initState();
-    // ambil status awal dari tiket
+    //ambil status awal dari tiket
     _isUsed = widget.ticket.isUsed;
   }
 
   void _scan() {
-    // api 7 — isValidUUID: ngecek apakah uuid v4 aslinya valid atau enggak
-    // rawV4 dipakai di sini karena dia format uuid lengkap yang bener
+    //api 7 — isValidUUID: ngecek apakah uuid v4 aslinya valid atau enggak
+    //rawV4 dipakai di sini karena dia format uuid lengkap yang bener
     final isValid = Uuid.isValidUUID(fromString: widget.ticket.rawV4);
 
-    // api 8 — parse: ubah uuid string jadi list of bytes (data mentah)
+    //api 8 — parse: ubah uuid string jadi list of bytes (data mentah)
     final bytes = Uuid.parse(widget.ticket.rawV4);
 
-    // api 9 — unparse: balik lagi bytes tadi jadi uuid string
+    //api 9 — unparse: balik lagi bytes tadi jadi uuid string
     final unparsed = Uuid.unparse(bytes);
 
-    // api 10 — isValidUUID lagi: ngecek apakah hasil unparse masih valid
+    //api 10 — isValidUUID lagi: ngecek apakah hasil unparse masih valid
     final integrityOk = Uuid.isValidUUID(fromString: unparsed);
 
-    // update status tiket jadi sudah dipakai
+    //update status tiket jadi sudah dipakai
     setState(() {
       _isUsed = true;
       widget.ticket.isUsed = true;
@@ -346,13 +344,13 @@ class _DetailPageState extends State<DetailPage> {
                           color: Colors.indigo)),
                 ),
                 const Divider(height: 30),
-                // info pemesan
+                //info pemesan
                 _row('Nama', t.nama),
                 _row('No. HP', t.noHp),
                 _row('Tgl. Lahir', t.tglLahir),
                 _row('Jumlah Tiket', '${t.jumlah} tiket'),
                 const Divider(height: 24),
-                // info uuid
+                //info uuid
                 _row('Kode Booking (v4)', t.bookingCode),
                 _row('No. Transaksi (v1)', t.transactionId),
                 _row('Event ID (v5)', t.eventId),
